@@ -127,6 +127,7 @@ in
     catppuccin-gtk
     papirus-icon-theme
     nwg-look
+    gnome-themes-extra
 
     # vulkan
     vulkan-tools   # Vulkan tools to verify Vulkan support

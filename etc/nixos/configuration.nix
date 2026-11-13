@@ -50,7 +50,31 @@ in
   };
 
   
-  boot.kernelPackages = pkgs.linuxPackages_zen;
+  nixpkgs.overlays = [
+    (final: prev: {
+      linux_zen_custom =
+        let
+          version = "7.3.4";
+          modDirVersion = "${version}-zen2";
+        in
+        prev.linux_zen.override {
+          argsOverride = {
+            inherit version modDirVersion;
+
+            src = final.fetchFromGitHub {
+              owner = "zen-kernel";
+              repo = "zen-kernel";
+              rev = "v${modDirVersion}";
+              hash = "sha256-k1tbY69qU0RRlX5xY+GwH548meeIQ9r3HBnX1ByFT+w=";
+            };
+          };
+        };
+
+      linux_zen_custom-packages = final.linuxPackagesFor final.linux_zen_custom;
+    })
+  ];
+
+  boot.kernelPackages = pkgs.linux_zen_custom-packages;
    
   programs.direnv.enable = true;
 
@@ -63,9 +87,15 @@ in
       xdg-desktop-portal-gtk
     ];
 
-    config.hyprland = {
-      "org.freedesktop.impl.portal.FileChooser" = [ "gnome" ];
+    config = {
+      common = {
+        default = [ "hyprland" "gtk" ];
+        "org.freedesktop.impl.portal.Settings" = "gtk";
+      };
+ 
+      hyprland = {
+        "org.freedesktop.impl.portal.FileChooser" = [ "gnome" ];
+      };
     };
   };
-
 }
