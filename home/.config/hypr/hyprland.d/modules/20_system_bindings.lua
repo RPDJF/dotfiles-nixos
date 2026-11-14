@@ -17,25 +17,26 @@ local function get_helper_path()
 end
 
 -- Load the plugin
-hl.plugin.load("/run/current-system/sw/lib/libhyprcapture.so")
+-- disable hyprcapture -> bug preventing hyprland load
+-- hl.plugin.load("/run/current-system/sw/lib/libhyprcapture.so")
 
 -- Configure HyprCapture with the dynamically found helper path
-hl.config({
-    plugin = {
-        hyprcapture = {
-            helper = get_helper_path(),
-        },
-    },
-})
+--hl.config({
+--    plugin = {
+--        hyprcapture = {
+--            helper = get_helper_path(),
+--        },
+--    },
+--})
 
 local menu = "rofi -modi drun,run -show drun -show-icons"
 local gotoscript = "bash ~/.scripts/goto.sh"
 
 local bindings = {
     { mainMod .. " + ALT + B",         hl.dsp.exec_cmd(PIN_EVAL("~/.scripts/hypr-toggle-hdr.sh toggle", 'frequency')) },
-    { "print",                         function() hl.plugin.hyprcapture.open("region") end },
-    { mainMod .. " + SHIFT + S",       hl.plugin.hyprcapture.open },
-    { mainMod .. " + SHIFT + W",       function() hl.plugin.hyprcapture.open("window") end },
+    --    { "print",                         function() hl.plugin.hyprcapture.open("region") end },
+    --    { mainMod .. " + SHIFT + S",       hl.plugin.hyprcapture.open },
+    --    { mainMod .. " + SHIFT + W",       function() hl.plugin.hyprcapture.open("window") end },
     { mainMod .. " + L",               hl.dsp.exec_cmd(PIN_EVAL("hyprlock", 'frequency')) },
     { mainMod .. " + F",               hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }) },
     { mainMod .. " + SHIFT + F",       hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }) },

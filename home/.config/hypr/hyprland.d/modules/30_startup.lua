@@ -1,6 +1,7 @@
 local hl = rawget(_G, "hl")
 
-local startup_commands = { "~/.scripts/hypr-service.sh waybar waybar",
+local startup_commands = { "~/.config/waybar/scripts/display-profile.sh monitors set",
+    "~/.scripts/hypr-service.sh waybar waybar",
     "~/.scripts/hypr-service.sh wallpaper $HOME/.scripts/hypr-live-wallpaper.sh",
     "~/.scripts/hypr-service.sh hypridle hypridle",
     "~/.scripts/hypr-service.sh polkit \"systemctl --user start hyprpolkitagent\"",

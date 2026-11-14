@@ -33,7 +33,7 @@ in
 
     # Custom apps
     (callPackage ./custom-apps/app-serein-discord.nix { })
-    (callPackage ./custom-apps/app-hyprcapture.nix { })
+    #(callPackage ./custom-apps/app-hyprcapture.nix { })
     (callPackage ./custom-apps/app-bbport.nix { })
     custom-app-blackshark-linux
     #  Steam override
