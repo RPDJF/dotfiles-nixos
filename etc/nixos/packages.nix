@@ -1,7 +1,19 @@
 { config, lib, pkgs, ... }:
 
-# Service for custom-app-blackshark-linux
+let
+  # Fetch nix-flatpak using builtins so imports don't depend on pkgs
+  nix-flatpak = builtins.fetchTarball {
+    url = "https://github.com/gmodena/nix-flatpak/archive/refs/tags/v0.8.0.tar.gz";
+    sha256 = "sha256-OsZ/I7v3ArCrk0XOUvkiU1dFtGtE1qZTHRGjvBXIKUU=";
+  };
+
+  custom-app-blackshark-linux = pkgs.callPackage ./custom-apps/app-blackshark-linux.nix { };
+in
 {
+  imports = [
+    "${nix-flatpak}/modules/nixos.nix"
+  ];
+
   systemd.user.services.blacksharkd = {
     wantedBy = [ "default.target" ];
     after = [ "graphical-session.target" ];
@@ -31,7 +43,7 @@
     # Custom apps
     (callPackage ./custom-apps/app-serein-discord.nix { })
     (callPackage ./custom-apps/app-bbport.nix { })
-    (callPackage ./custom-app-blackshark-linux.nix { })
+    custom-app-blackshark-linux
     #  Steam override
     (pkgs.writeShellScriptBin "steam-all-cpus" ''
       exec ${pkgs.util-linux}/bin/taskset -c "0-$(($(nproc) - 1))" \
@@ -173,62 +185,14 @@
     jq
   ];
 
-  # flatpaks
-  services.flatpak.enable = true;
-  systemd.services.install-flatpaks = {
-    description = "Install Flatpaks";
-
-    wantedBy = [ "multi-user.target" ];
-    after = [
-      "network-online.target"
-      "systemd-resolved.service"
-      ];
-    wants = [ "network-online.target" ];
-
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-    };
-
-    path = [
-      pkgs.flatpak
-      pkgs.curl
-      pkgs.coreutils
+  # Declarative flatpak setup via nix-flatpak
+  services.flatpak = {
+    enable = true;
+    packages = [
+      "io.github.Soundux"
+      "com.dec05eba.gpu_screen_recorder"
     ];
-
-    script = ''
-      set -euo pipefail
-
-      FLATHUB_APPS=(
-        "io.github.Soundux"
-        "com.dec05eba.gpu_screen_recorder"
-      )
-
-      DIRECT_URLS=(
-        "https://github.com/Recol/DLSS-Updater/releases/download/V4.1.8/DLSS_Updater-4.1.8.flatpak"
-      )
-
-      flatpak remote-add --if-not-exists flathub \
-        https://dl.flathub.org/repo/flathub.flatpakrepo || true
-
-      for app_id in "''${FLATHUB_APPS[@]}"; do
-        if ! flatpak install --noninteractive -y --system flathub "$app_id"; then
-          echo "Warning: Failed to install $app_id" >&2
-        fi
-      done
-
-      for url in "''${DIRECT_URLS[@]}"; do
-        tmp=$(mktemp -d)
-
-        if ! curl --fail -L -o "$tmp/app.flatpak" "$url"; then
-          echo "Warning: Failed to download $url" >&2
-        elif ! flatpak install --noninteractive -y --system --reinstall "$tmp/app.flatpak"; then
-          echo "Warning: Failed to install flatpak from $url" >&2
-        fi
-
-        rm -rf "$tmp"
-      done
-    '';
+    uninstallUnmanagedPackages = true;
   };
 
   nixpkgs.config.qt5 = {
