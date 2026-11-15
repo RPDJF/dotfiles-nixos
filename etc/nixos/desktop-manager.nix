@@ -69,6 +69,7 @@ programs.hyprland = {
     waybar
     hyprlock
     hypridle
+    hyprshot
     mpvpaper
     hyprpolkitagent
 

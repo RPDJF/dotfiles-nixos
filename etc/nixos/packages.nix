@@ -1,8 +1,5 @@
 { config, lib, pkgs, ... }:
 
-let
-  custom-app-blackshark-linux = pkgs.callPackage ./custom-apps/app-blackshark-linux.nix { };
-in
 # Service for custom-app-blackshark-linux
 {
   systemd.user.services.blacksharkd = {
@@ -33,9 +30,8 @@ in
 
     # Custom apps
     (callPackage ./custom-apps/app-serein-discord.nix { })
-    #(callPackage ./custom-apps/app-hyprcapture.nix { })
     (callPackage ./custom-apps/app-bbport.nix { })
-    custom-app-blackshark-linux
+    (callPackage ./custom-app-blackshark-linux.nix { })
     #  Steam override
     (pkgs.writeShellScriptBin "steam-all-cpus" ''
       exec ${pkgs.util-linux}/bin/taskset -c "0-$(($(nproc) - 1))" \
