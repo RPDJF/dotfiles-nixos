@@ -4,7 +4,7 @@ local app_commands = {
     fileManager = "nautilus",
     browser = "librewolf",
     browser_private = "librewolf --private-window",
-    discord = "discord --enable-features=UseOzonePlatform --ozone-platform=wayland",
+    discord = "serein",
     codeapp = "code --enable-features=UseOzonePlatform --ozone-platform=wayland",
     mail = "librewolf https://mail.proton.me",
     cloud = "librewolf https://proton.me/drive",

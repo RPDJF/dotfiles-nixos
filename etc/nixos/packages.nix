@@ -72,9 +72,6 @@ in
     whatsapp-electron
     librewolf
     ungoogled-chromium # for dev
-    (discord.override {
-      withVencord = true;
-    })
     jellyfin-desktop
     proton-vpn
     (heroic.override {
