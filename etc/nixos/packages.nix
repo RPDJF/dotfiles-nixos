@@ -189,7 +189,6 @@ in
   services.flatpak = {
     enable = true;
     packages = [
-      "io.github.Soundux"
       "com.dec05eba.gpu_screen_recorder"
     ];
     uninstallUnmanagedPackages = true;
