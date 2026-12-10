@@ -42,7 +42,6 @@ in
 
     # Custom apps
     (callPackage ./custom-apps/app-serein-discord.nix { })
-    (callPackage ./custom-apps/app-bbport.nix { })
     custom-app-blackshark-linux
     #  Steam override
     (pkgs.writeShellScriptBin "steam-all-cpus" ''
@@ -70,7 +69,7 @@ in
     # System control utilities
     brightnessctl         # Laptop screen back‑light control
     pavucontrol           # Graphical mixer for PipeWire/PulseAudio
-    nvtopPackages.nvidia  # NVIDIA GPU monitoring tool (like htop for GPUs)
+    nvtop                 # NVIDIA GPU monitoring tool (like htop for GPUs)
     usbutils              # USB device utilities (lsusb, usb-devices, etc.)
   
     # Applications
@@ -79,6 +78,7 @@ in
     aseprite
     whatsapp-electron
     librewolf
+    ladybird # for dev
     ungoogled-chromium # for dev
     jellyfin-desktop
     proton-vpn
@@ -191,7 +191,7 @@ in
     packages = [
       "com.dec05eba.gpu_screen_recorder"
     ];
-    uninstallUnmanagedPackages = true;
+    uninstallUnmanaged = true;
   };
 
   nixpkgs.config.qt5 = {

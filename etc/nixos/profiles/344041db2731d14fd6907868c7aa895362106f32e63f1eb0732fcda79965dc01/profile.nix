@@ -69,8 +69,8 @@
   };
 
   # Virtualbox
-  virtualisation.virtualbox.host.enable = true;
-  users.extraGroups.vboxusers.members = [ "ruipa" ];
+  # virtualisation.virtualbox.host.enable = true;
+  # users.extraGroups.vboxusers.members = [ "ruipa" ];
 
   # locales
     # Set your time zone.

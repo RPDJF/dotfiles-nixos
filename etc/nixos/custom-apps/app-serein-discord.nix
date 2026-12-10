@@ -1,13 +1,13 @@
 { pkgs ? import <nixpkgs> { } }:
 
 let
-  version = "1.0.0-nightly.20261113.90";
+  version = "1.0.0-nightly.20261208.122";
 
   src = pkgs.fetchFromGitHub {
     owner = "ViceVerse-cz";
     repo = "Serein";
-    rev = "v1.0.0-nightly.20261113.90";
-    hash = "sha256-N+fcKq9ZKN5JjZ6eBnHXD0xE3Wdq8p1p9rmHiik9qxs=";
+    rev = "v1.0.0-nightly.20261208.122";
+    hash = "sha256-UXoskMAvTuHQqqakUwX3VlB57fDqdjVMqdA5DtKz4RU=";
   };
 
   serein = pkgs.callPackage "${src}/packaging/nix/package.nix" { };

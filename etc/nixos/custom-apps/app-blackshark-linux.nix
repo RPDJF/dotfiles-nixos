@@ -2,13 +2,13 @@
 
 pkgs.rustPlatform.buildRustPackage rec {
   pname = "blackshark-linux";
-  version = "0.1.4";
+  version = "0.1.7";
 
   src = pkgs.fetchFromGitHub {
     owner = "RiskRunner0";
     repo = "blackshark-linux";
     rev = "v${version}";
-    hash = "sha256-/NtpjfFJ9TPqEIDzWMSm2TfITbQeAe0BL17U8lWKTrU=";
+    hash = "sha256-n3UYenWjeTCERHq3+jJqdrKuInlD9qtHmbaGZ2nzSIM=";
   };
 
   cargoLock.lockFile = "${src}/Cargo.lock";
