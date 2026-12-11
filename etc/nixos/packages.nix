@@ -41,6 +41,7 @@ in
     pipewire.jack
 
     # Custom apps
+    (callPackage ./custom-apps/app-americas-launcher.nix { })
     (callPackage ./custom-apps/app-serein-discord.nix { })
     custom-app-blackshark-linux
     #  Steam override
@@ -73,6 +74,7 @@ in
     usbutils              # USB device utilities (lsusb, usb-devices, etc.)
   
     # Applications
+    discord
     imv
     swappy
     aseprite

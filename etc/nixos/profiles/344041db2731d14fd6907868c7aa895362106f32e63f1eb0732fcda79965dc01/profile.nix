@@ -10,7 +10,12 @@
     __VK_LAYER_NV_optimus = "NVIDIA_only";
     LIBVA_DRIVER_NAME = "nvidia";
     __GLX_VENDOR_LIBRARY_NAME = "nvidia";
+    __NV_PRIME_RENDER_OFFLOAD = "1";
+    WINEDLLOVERRIDES = "nvapi64,nvapi=n,b";
     PROTON_ENABLE_NVAPI = "1";
+    __GL_SHADER_DISK_CACHE = "1";
+    __GL_SHADER_DISK_CACHE_SIZE = "10737418240";
+    DXVK_NVAPI_ALLOW_OTHER_DRIVERS = "0";
     PROTON_HIDE_NVIDIA_GPU = "0";
     PROTON_ENABLE_WAYLAND = "1";
     DXVK_HDR = "1";
@@ -18,7 +23,6 @@
     ENABLE_HDR_WSI = "1";
     PROTON_USE_NTSYNC = "1";
     SteamDeck = "0";
-    TASKSET_ARGS = "-a -c 0-15";
     __GL_GSYNC_ALLOWED = "1";
     __GL_VRR_ALLOWED = "1";
     NVD_BACKEND = "direct";
