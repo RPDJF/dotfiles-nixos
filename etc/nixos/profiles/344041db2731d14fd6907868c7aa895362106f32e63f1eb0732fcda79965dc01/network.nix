@@ -20,7 +20,6 @@
     27036
     10400
     10401
-
   ];
 
   networking.firewall.checkReversePath = false;

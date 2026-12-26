@@ -50,8 +50,6 @@
 
   environment.systemPackages = with pkgs; [
     nvidia-vaapi-driver
-    libva
-    libva-utils
     bs-manager # beat saber moding
     prismlauncher # Free, open source launcher for Minecraft
     polychromatic # Razer device management software

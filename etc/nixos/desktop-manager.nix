@@ -82,9 +82,7 @@ programs.hyprland = {
 
     # GTK theme
     adw-gtk3
-  ] ++ (with pkgs.hyprlandPlugins; [
-    # hyprbars
-  ]);
+  ];
 
   services.libinput.enable = true;
   services.displayManager.defaultSession = "hyprland-uwsm";
