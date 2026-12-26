@@ -40,6 +40,9 @@ in
   services.udev.packages = with pkgs; [
     custom-app-blackshark-linux
   ];
+
+  # workaround python (bc python is bad)
+  documentation.doc.enable = false;
   environment.systemPackages = with pkgs; [
     # Custom apps
     (callPackage ./custom-apps/app-americas-launcher.nix { })
@@ -106,7 +109,7 @@ in
     cifs-utils
 
     # System utilities
-    # python3 > breakes latest nixos build
+    python3
     libnotify # Notification library
     yt-dlp
     ffmpeg
