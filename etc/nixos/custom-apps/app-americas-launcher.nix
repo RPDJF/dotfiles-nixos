@@ -2,11 +2,11 @@
 
 let
   pname = "americas-launcher";
-  version = "0.1.5";
+  version = "0.1.7";
 
   src = pkgs.fetchurl {
-    url = "https://github.com/isaac-btw/AmericasLauncher-linux/releases/download/v0.1.5/AmericasLauncher-v0.1.5-linux-x64.AppImage";
-    hash = "sha256-jVS7wY2XDwGvzi1S0Gbmi9qeEpYQ8CftGbtJtxTfiAM=";
+    url = "https://github.com/isaac-btw/AmericasLauncher-linux/releases/download/v0.1.7/AmericasLauncher-v0.1.7-linux-x64.AppImage";
+    hash = "sha256-E6NsYuiZRrQqGwHHmk6AEb6NZmsAXOabTlWOZ1MsOss=";
   };
 in
 pkgs.appimageTools.wrapType2 {

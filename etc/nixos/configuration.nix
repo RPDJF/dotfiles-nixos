@@ -1,29 +1,31 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
-  rawId   = builtins.readFile "/etc/machine-id";
+  rawId = builtins.readFile "/etc/machine-id";
   cleanId = lib.strings.removeSuffix "\n" rawId;
 
   saltPath = "/etc/nixos/machine-id-salt.txt";
   rawSalt = builtins.tryEval (builtins.readFile saltPath);
-  salt    = if rawSalt.success
-            then lib.strings.removeSuffix "\n" rawSalt.value
-            else "";
+  salt = if rawSalt.success then lib.strings.removeSuffix "\n" rawSalt.value else "";
 
   hashedId = builtins.hashString "sha256" (salt + cleanId);
 in
 {
-  imports =
-    [
-      ./profiles/${hashedId}/profile.nix
-      ./environment.nix
-      ./packages.nix
-      ./desktop-manager.nix
-      ./users.nix
-      ./fonts.nix
-      ./boot-animation.nix
-      ./extra-hosts.nix
-    ];
+  imports = [
+    ./profiles/${hashedId}/profile.nix
+    ./environment.nix
+    ./packages.nix
+    ./desktop-manager.nix
+    ./users.nix
+    ./fonts.nix
+    ./boot-animation.nix
+    ./extra-hosts.nix
+  ];
 
   system.stateVersion = "25.11";
 
@@ -31,9 +33,18 @@ in
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.limine.enable = true;
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  
-  security.polkit.enable = true; #for vscode
+  nix.settings = {
+    # multi threaded nix buiild
+    max-jobs = "auto";
+    cores = 0;
+
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+  };
+
+  security.polkit.enable = true; # for vscode
 
   # Automatically install system updates daily
   system.autoUpgrade = {
@@ -49,9 +60,8 @@ in
     options = "--delete-older-than 30d";
   };
 
-  
   boot.kernelPackages = pkgs.linuxPackages_zen;
-   
+
   programs.direnv.enable = true;
 
   xdg.portal = {
@@ -65,10 +75,13 @@ in
 
     config = {
       common = {
-        default = [ "hyprland" "gtk" ];
+        default = [
+          "hyprland"
+          "gtk"
+        ];
         "org.freedesktop.impl.portal.Settings" = "gtk";
       };
- 
+
       hyprland = {
         "org.freedesktop.impl.portal.FileChooser" = [ "gnome" ];
       };

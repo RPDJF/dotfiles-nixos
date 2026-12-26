@@ -1,12 +1,17 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
     ./hardware-configuration.nix
     ./network.nix
   ];
-  
-  environment.variables =   {
+
+  environment.variables = {
     __VK_LAYER_NV_optimus = "NVIDIA_only";
     LIBVA_DRIVER_NAME = "nvidia";
     __GLX_VENDOR_LIBRARY_NAME = "nvidia";
@@ -20,6 +25,8 @@
     PROTON_ENABLE_WAYLAND = "1";
     DXVK_HDR = "1";
     PROTON_ENABLE_HDR = "1";
+    PROTON_FORCE_HDR = "1"; # detection doesn't work for my screen with proton ge 11.x, was working on ge 10.34
+    LOW_LATENCY_LAYER = "1";
     ENABLE_HDR_WSI = "1";
     PROTON_USE_NTSYNC = "1";
     SteamDeck = "0";
@@ -34,6 +41,7 @@
     DXVK_ENABLE_NVAPI = "1";
     PROTON_ENABLE_NGX_UPDATER = "1";
     PROTON_DLSS_UPGRADE = "1";
+    PROTON_STREAMLINE_UPGRADE = "1";
     DXVK_NVAPI_DRS_NGX_DLSS_SR_OVERRIDE = "on";
     DXVK_NVAPI_DRS_NGX_DLSS_RR_OVERRIDE = "on";
     DXVK_NVAPI_DRS_NGX_DLSS_FG_OVERRIDE = "on";
@@ -46,45 +54,42 @@
     nvidia-vaapi-driver
     libva
     libva-utils
-    davinci-resolve # video editing software
     bs-manager # beat saber moding
     prismlauncher # Free, open source launcher for Minecraft
     polychromatic # Razer device management software
-    razer-cli # Razer device management 
+    razer-cli # Razer device management
     wayvr # OpenXR interface
-    unityhub # Unity hub dev
   ];
   # Enable support for Razer devices
   hardware.openrazer.enable = true;
-  hardware.openrazer.users = ["ruipa"];
+  hardware.openrazer.users = [ "ruipa" ];
 
-  # VR gayming
-  services.wivrn = {
-    enable = true;
-    openFirewall = true;
-
-    package = pkgs.wivrn.override {
-      cudaSupport = true;
-    };
-  };
-  services.monado = {
-    enable = true;
-    defaultRuntime = true; # Register as default OpenXR runtime
-  };
+  # VR gayming (disabled 2026.12.26 - broken in last nixos build)
+  #services.wivrn = {
+  #  enable = true;
+  #  openFirewall = true;
+  #  package = pkgs.wivrn.override {
+  #    cudaSupport = true;
+  #  };
+  #};
+  #services.monado = {
+  #  enable = true;
+  #  defaultRuntime = true; # Register as default OpenXR runtime
+  #};
 
   # Virtualbox
   # virtualisation.virtualbox.host.enable = true;
   # users.extraGroups.vboxusers.members = [ "ruipa" ];
 
   # locales
-    # Set your time zone.
+  # Set your time zone.
   time.timeZone = "Europe/Zurich";
 
-    # Select internationalisation properties.
+  # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
   console.keyMap = "us";
 
-    # Enable the X11 windowing system.
+  # Enable the X11 windowing system.
   services.xserver.xkb.layout = "us";
   services.xserver.xkb.variant = "";
 }

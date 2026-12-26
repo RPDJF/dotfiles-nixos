@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   # Fetch nix-flatpak using builtins so imports don't depend on pkgs
@@ -32,7 +37,7 @@ in
 
   # Enable Docker support
   virtualisation.docker.enable = true;
-  systemd.services.docker.wantedBy = [ ];  # removes it from auto-start
+  systemd.services.docker.wantedBy = [ ]; # removes it from auto-start
 
   services.udev.packages = with pkgs; [
     custom-app-blackshark-linux
@@ -52,15 +57,15 @@ in
 
     # Secure Boot utilities
     sbctl
-  
+
     # Development tools
     kitty
-    git                   # Version control
-    vim                   # Classic editor
-    vscode                # Visual Studio Code (GUI)
-    fastfetch             # Compact system‑information summary
-    openssl               # TLS/SSL library (for development and other tools that need it)
-    bc                    # Arbitrary‑precision calculator (used in some scripts)
+    git # Version control
+    vim # Classic editor
+    vscode # Visual Studio Code (GUI)
+    fastfetch # Compact system‑information summary
+    openssl # TLS/SSL library (for development and other tools that need it)
+    bc # Arbitrary‑precision calculator (used in some scripts)
     btop
     unzip
     unrar
@@ -68,27 +73,26 @@ in
     killall
 
     # System control utilities
-    brightnessctl         # Laptop screen back‑light control
-    pavucontrol           # Graphical mixer for PipeWire/PulseAudio
-    nvtop                 # NVIDIA GPU monitoring tool (like htop for GPUs)
-    usbutils              # USB device utilities (lsusb, usb-devices, etc.)
-  
+    brightnessctl # Laptop screen back‑light control
+    pavucontrol # Graphical mixer for PipeWire/PulseAudio
+    nvtop # NVIDIA GPU monitoring tool (like htop for GPUs)
+    usbutils # USB device utilities (lsusb, usb-devices, etc.)
+
     # Applications
     discord
     imv
     swappy
-    aseprite
+    #aseprite breaks in latest nix unstable update, insteal LibreSprite is laoded from flatpak
     whatsapp-electron
     librewolf
-    ladybird # for dev
     ungoogled-chromium # for dev
     jellyfin-desktop
-    proton-vpn
     (heroic.override {
-    extraPkgs = pkgs': with pkgs'; [
-      gamescope
-      gamemode
-      ];
+      extraPkgs =
+        pkgs': with pkgs'; [
+          gamescope
+          gamemode
+        ];
     })
     (pkgs.wrapOBS {
       plugins = with pkgs.obs-studio-plugins; [
@@ -97,8 +101,6 @@ in
         obs-pipewire-audio-capture
       ];
     })
-    wireguard-tools
-    opencode
 
     # System applications
     rofi
@@ -111,7 +113,7 @@ in
     # System utilities
     gnome-keyring
     libsecret
-    python3
+    # python3 > breakes latest nixos build
     libnotify # Notification library
     yt-dlp
     ffmpeg
@@ -120,15 +122,14 @@ in
     appimage-run
 
     # native‑Wayland helpers
-    pamixer               # Simple PulseAudio/pipewire‑pulse volume control
-    playerctl             # MPRIS media‑player control (play/pause/next/prev)
-    mako                  # Wayland‑native notification daemon
-    networkmanager
-    networkmanagerapplet  # Optional tray icon for NM
-    wl-clipboard          # Wayland clipboard utilities (wl‑copy / wl‑paste)
-    upower                # DBus power service (battery status for Waybar)
-    acpi                  # CLI for battery / thermal information
-    swayosd               # OSD app
+    pamixer # Simple PulseAudio/pipewire‑pulse volume control
+    playerctl # MPRIS media‑player control (play/pause/next/prev)
+    mako # Wayland‑native notification
+    networkmanagerapplet # Optional tray icon for NM
+    wl-clipboard # Wayland clipboard utilities (wl‑copy / wl‑paste)
+    upower # DBus power service (battery status for Waybar)
+    acpi # CLI for battery / thermal information
+    swayosd # OSD app
 
     # themes
     catppuccin-gtk
@@ -137,8 +138,8 @@ in
     gnome-themes-extra
 
     # vulkan
-    vulkan-tools   # Vulkan tools to verify Vulkan support
-    vulkan-loader  # Vulkan runtime loader for Vulkan applications
+    vulkan-tools # Vulkan tools to verify Vulkan support
+    vulkan-loader # Vulkan runtime loader for Vulkan applications
 
     # libraries
     qt5.qtwayland
@@ -150,13 +151,12 @@ in
     wayland
     libxkbcommon
     libglvnd
-  
+
     # opengl libraries (for games and other 3D applications)
     stdenv.cc.cc
     zlib
     glib
     libGL
-    vulkan-loader
     libx11
     libxext
     libxrandr
@@ -185,6 +185,14 @@ in
     winetricks
 
     jq
+
+    # nix formatter
+    nixfmt
+
+    # needed for vodka larp (GTA VI)
+    clang
+    lld
+    llvm
   ];
 
   # Declarative flatpak setup via nix-flatpak
@@ -192,13 +200,15 @@ in
     enable = true;
     packages = [
       "com.dec05eba.gpu_screen_recorder"
+      "com.github.libresprite.LibreSprite"
+      "com.protonvpn.www"
     ];
     uninstallUnmanaged = true;
   };
 
   nixpkgs.config.qt5 = {
     enable = true;
-    platformTheme = "qt5ct"; 
+    platformTheme = "qt5ct";
   };
 
   programs.gamescope.enable = true;
