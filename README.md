@@ -204,6 +204,9 @@ mv "$HOME/.bashrc.old-YYYYMMDD-HHMMSS" "$HOME/.bashrc"
 
 - Limine with GRUB disabled, EFI variables, and `linuxPackages_zen`.
 - Nix flakes and the `nix-command` experimental feature.
+- NetworkManager uses `systemd-resolved` for local DNS caching, with
+  `192.168.1.5` as the configured resolver and `local.ruinfo.dev` as the
+  default search suffix.
 - Daily automatic upgrades at `11:00` without automatic reboot.
 - Weekly garbage collection of generations older than 30 days.
 - Hyprland-compatible XDG portals and `direnv`.
