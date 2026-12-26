@@ -9,6 +9,12 @@
     ./network.nix
   ];
 
+  boot.loader.limine.extraEntries = ''
+    /Windows 11
+      protocol: efi
+      path: guid(415a562f-dced-4476-9648-b3e047545c52):/EFI/Microsoft/Boot/bootmgfw.efi
+  '';
+
   environment.variables = {
     __VK_LAYER_NV_optimus = "NVIDIA_only";
     LIBVA_DRIVER_NAME = "nvidia";
