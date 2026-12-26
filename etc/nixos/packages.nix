@@ -1,6 +1,4 @@
 {
-  config,
-  lib,
   pkgs,
   ...
 }:
@@ -64,7 +62,6 @@ in
     vim # Classic editor
     vscode # Visual Studio Code (GUI)
     fastfetch # Compact system‑information summary
-    openssl # TLS/SSL library (for development and other tools that need it)
     bc # Arbitrary‑precision calculator (used in some scripts)
     btop
     unzip
@@ -139,48 +136,17 @@ in
 
     # vulkan
     vulkan-tools # Vulkan tools to verify Vulkan support
-    vulkan-loader # Vulkan runtime loader for Vulkan applications
 
-    # libraries
-    qt5.qtwayland
+    # Qt support
     libsForQt5.qtwayland
     libsForQt5.qt5ct
-    libsForQt5.qtstyleplugin-kvantum
     libcanberra-gtk3
-    #   for blackshark-gui
-    wayland
-    libxkbcommon
-    libglvnd
-
-    # opengl libraries (for games and other 3D applications)
-    stdenv.cc.cc
-    zlib
-    glib
-    libGL
-    libx11
-    libxext
-    libxrandr
-    libxrender
-    libxcursor
-    libxi
-    libxfixes
-    libxinerama
 
     p7zip
     cabextract
     zenity
-    gdk-pixbuf
-
-    gtk3
-    gtk4
-    adwaita-icon-theme
     hicolor-icon-theme
     shared-mime-info
-    librsvg
-    freetype
-    fontconfig
-    cairo
-    pango
     wineWow64Packages.stable
     winetricks
 
