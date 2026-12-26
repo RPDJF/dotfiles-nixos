@@ -67,7 +67,10 @@ in
   networking.nameservers = [ "192.168.1.5" ];
   networking.search = [ "local.ruinfo.dev" ];
   services.resolved.enable = true;
-  services.resolved.settings.Resolve.FallbackDNS = [ ];
+  services.resolved.settings.Resolve = {
+    FallbackDNS = [ ];
+    ResolveUnicastSingleLabel = true;
+  };
 
   xdg.portal = {
     enable = true;
