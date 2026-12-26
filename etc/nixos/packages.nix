@@ -41,8 +41,6 @@ in
     custom-app-blackshark-linux
   ];
   environment.systemPackages = with pkgs; [
-    pipewire.jack
-
     # Custom apps
     (callPackage ./custom-apps/app-americas-launcher.nix { })
     (callPackage ./custom-apps/app-serein-discord.nix { })
@@ -108,15 +106,12 @@ in
     cifs-utils
 
     # System utilities
-    gnome-keyring
-    libsecret
     # python3 > breakes latest nixos build
     libnotify # Notification library
     yt-dlp
     ffmpeg
     wlr-randr
     sound-theme-freedesktop
-    appimage-run
 
     # native‑Wayland helpers
     pamixer # Simple PulseAudio/pipewire‑pulse volume control
@@ -124,8 +119,6 @@ in
     mako # Wayland‑native notification
     networkmanagerapplet # Optional tray icon for NM
     wl-clipboard # Wayland clipboard utilities (wl‑copy / wl‑paste)
-    upower # DBus power service (battery status for Waybar)
-    acpi # CLI for battery / thermal information
     swayosd # OSD app
 
     # themes
@@ -134,31 +127,19 @@ in
     nwg-look
     gnome-themes-extra
 
-    # vulkan
-    vulkan-tools # Vulkan tools to verify Vulkan support
-
     # Qt support
     libsForQt5.qtwayland
     libsForQt5.qt5ct
     libcanberra-gtk3
 
-    p7zip
-    cabextract
-    zenity
     hicolor-icon-theme
     shared-mime-info
     wineWow64Packages.stable
     winetricks
 
     jq
-
-    # nix formatter
+    # nif formatter
     nixfmt
-
-    # needed for vodka larp (GTA VI)
-    clang
-    lld
-    llvm
   ];
 
   # Declarative flatpak setup via nix-flatpak
