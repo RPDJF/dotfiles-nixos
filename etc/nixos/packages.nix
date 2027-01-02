@@ -48,11 +48,6 @@ in
     (callPackage ./custom-apps/app-americas-launcher.nix { })
     (callPackage ./custom-apps/app-serein-discord.nix { })
     custom-app-blackshark-linux
-    #  Steam override
-    (pkgs.writeShellScriptBin "steam-all-cpus" ''
-      exec ${pkgs.util-linux}/bin/taskset -c "0-$(($(nproc) - 1))" \
-        ${pkgs.steam}/bin/steam "$@"
-    '')
 
     # Secure Boot utilities
     sbctl
